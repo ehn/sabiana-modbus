@@ -47,9 +47,9 @@ await fan_coil.async_turn_on()
 ## Things the board does that the protocol document does not say
 
 - A read may span at most 72 registers; the library reads in blocks of 64.
-- A read that touches a write-only register (0x1057-0x1059, 0x1076,
-  0x1100-0x1107) is refused, so those are never read.
-- A room temperature supplied over Modbus (0x106F-0x1070) is stored, but
+- A read that touches a write-only register (0x1057–0x1059, 0x1076,
+  0x1100–0x1107) is refused, so those are never read.
+- A room temperature supplied over Modbus (0x106F–0x1070) is stored, but
   boards with firmware 0.62 and 0.63 keep regulating on their T1 probe. The
   library therefore reads those registers and does not write them.
 - Sabiana's documents disagree on DIP 7 (0x100B): the protocol document has 1
