@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sabiana-modbus"
+version = "0.1.0"
+description = "Read and control Sabiana fan coils fitted with an MB/MB-S board over Modbus."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Andreas Ehn" }]
+requires-python = ">=3.12"
+keywords = ["sabiana", "fan-coil", "fancoil", "carisma", "modbus", "hvac"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Programming Language :: Python :: 3",
+    "Topic :: Home Automation",
+    "Typing :: Typed",
+]
+dependencies = ["modbus-connection>=4.12.8"]
+
+[project.optional-dependencies]
+pymodbus = ["modbus-connection[pymodbus]>=4.12.8"]
+
+[project.urls]
+Homepage = "https://github.com/ehn/sabiana-modbus"
+Issues = "https://github.com/ehn/sabiana-modbus/issues"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "pytest-asyncio>=1.2",
+    "pytest-cov>=7.0",
+    "ruff>=0.14",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sabiana_modbus"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--cov=sabiana_modbus --cov-branch --cov-report=term-missing --cov-fail-under=100"
+
+[tool.mypy]
+strict = true
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ANN401",  # write validators take and return any value, like modbus-connection's
+    "COM812",  # conflicts with the formatter
+    "CPY001",  # the license is in LICENSE
+    "D203",    # one-blank-line-before-class: incompatible with D211
+    "D213",    # multi-line-summary-second-line: incompatible with D212
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "D"]

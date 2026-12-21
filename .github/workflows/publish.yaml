@@ -1,0 +1,23 @@
+name: Publish
+
+# Builds the package and uploads it to PyPI when a GitHub release is
+# published. Uses PyPI's trusted publishing: no token is stored; the PyPI
+# project must list this repository, this workflow and the "pypi" environment.
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    name: Build and publish to PyPI
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/sabiana-modbus
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
