@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "sabiana-modbus"
 version = "0.1.0"
-description = "Read and control Sabiana fan coils fitted with an MB/MB-S board over Modbus."
+description = "Read and control Sabiana fan coils fitted with an MB/MB-S board over Modbus"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
